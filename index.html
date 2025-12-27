@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-diagnostic du Mode Correctif | Management Régénératif</title>
+    <meta name="description" content="Mesurez votre niveau d'immersion dans le management réactif en 5 minutes. Outil gratuit issu du livre Management Régénératif.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cultivateur: #1a7f64;
+            --color-cultivateur-light: #e8f5f1;
+            --color-funambule: #2563eb;
+            --color-funambule-light: #eff6ff;
+            --color-pompier: #d97706;
+            --color-pompier-light: #fffbeb;
+            --color-urgentiste: #dc2626;
+            --color-urgentiste-light: #fef2f2;
+            --color-alerte: #7f1d1d;
+            --color-alerte-light: #fecaca;
+            --color-text: #1f2937;
+            --color-text-light: #6b7280;
+            --color-bg: #fafafa;
+            --color-card: #ffffff;
+            --color-border: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            font-size: 17px;
+            min-height: 100vh;
+        }
+
+        /* Iframe-specific: transparent background option */
+        body.transparent {
+            background: transparent;
+        }
+
+        .diagnostic-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .diagnostic-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f4c3a 0%, #1a7f64 50%, #2d9b7a 100%);
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diagnostic-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .diagnostic-header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .diagnostic-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Introduction */
+        .intro-card {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--color-cultivateur);
+        }
+
+        .intro-card h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--color-cultivateur);
+        }
+
+        .intro-card p {
+            margin-bottom: 15px;
+            color: var(--color-text-light);
+        }
+
+        .intro-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .intro-card li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+            color: var(--color-text);
+        }
+
+        .intro-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-cultivateur);
+            font-weight: 700;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .progress-count {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--color-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-cultivateur), #2d9b7a);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        /* Section */
+        .section {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .section-a .section-icon { background: #fef3c7; }
+        .section-b .section-icon { background: #dbeafe; }
+        .section-c .section-icon { background: #f3e8ff; }
+        .section-d .section-icon { background: #fce7f3; }
+        .section-e .section-icon { background: #d1fae5; }
+
+        .section-title-group h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .section-title-group p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .section-score {
+            margin-left: auto;
+            background: var(--color-bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .section-questions {
+            padding: 10px 0;
+        }
+
+        /* Question */
+        .question {
+            padding: 18px 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+            border-bottom: 1px solid var(--color-border);
+            user-select: none;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question:hover {
+            background: var(--color-bg);
+        }
+
+        .question.checked {
+            background: linear-gradient(90deg, rgba(26, 127, 100, 0.08), transparent);
+        }
+
+        .checkbox-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .checkbox {
+            width: 26px;
+            height: 26px;
+            border: 2px solid var(--color-border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-card);
+        }
+
+        .question:hover .checkbox {
+            border-color: var(--color-cultivateur);
+        }
+
+        .question.checked .checkbox {
+            background: var(--color-cultivateur);
+            border-color: var(--color-cultivateur);
+        }
+
+        .checkbox svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+            stroke-width: 3;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: var(--transition);
+        }
+
+        .question.checked .checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .question-number {
+            width: 28px;
+            height: 28px;
+            background: var(--color-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            flex: 1;
+            padding-top: 3px;
+            line-height: 1.6;
+        }
+
+        /* Submit Button */
+        .submit-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--color-cultivateur), #2d9b7a);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: var(--color-border);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results */
+        .results-container {
+            display: none;
+        }
+
+        .results-container.visible {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .score-card {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+        }
+
+        .score-card.cultivateur::before { background: var(--color-cultivateur); }
+        .score-card.funambule::before { background: var(--color-funambule); }
+        .score-card.pompier::before { background: var(--color-pompier); }
+        .score-card.urgentiste::before { background: var(--color-urgentiste); }
+        .score-card.alerte::before { background: var(--color-alerte); }
+
+        .score-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .cultivateur .score-badge { background: var(--color-cultivateur-light); color: var(--color-cultivateur); }
+        .funambule .score-badge { background: var(--color-funambule-light); color: var(--color-funambule); }
+        .pompier .score-badge { background: var(--color-pompier-light); color: var(--color-pompier); }
+        .urgentiste .score-badge { background: var(--color-urgentiste-light); color: var(--color-urgentiste); }
+        .alerte .score-badge { background: var(--color-alerte-light); color: var(--color-alerte); }
+
+        .score-number {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .cultivateur .score-number { color: var(--color-cultivateur); }
+        .funambule .score-number { color: var(--color-funambule); }
+        .pompier .score-number { color: var(--color-pompier); }
+        .urgentiste .score-number { color: var(--color-urgentiste); }
+        .alerte .score-number { color: var(--color-alerte); }
+
+        .score-label {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .score-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Sous-scores */
+        .subscores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .subscore-item {
+            text-align: center;
+            padding: 15px 10px;
+            background: var(--color-bg);
+            border-radius: 10px;
+        }
+
+        .subscore-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .subscore-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .subscore-value.high { color: var(--color-urgentiste); }
+        .subscore-value.medium { color: var(--color-pompier); }
+        .subscore-value.low { color: var(--color-cultivateur); }
+
+        .subscore-label {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+        }
+
+        /* Interpretation Cards */
+        .interpretation-card {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .interpretation-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .interpretation-header:hover {
+            background: var(--color-bg);
+        }
+
+        .interpretation-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .interpretation-header h4 {
+            flex: 1;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .interpretation-toggle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .interpretation-toggle svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--color-text-light);
+            transition: var(--transition);
+        }
+
+        .interpretation-card.open .interpretation-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        .interpretation-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .interpretation-card.open .interpretation-content {
+            max-height: 2000px;
+        }
+
+        .interpretation-body {
+            padding: 0 25px 25px;
+        }
+
+        .interpretation-body p {
+            margin-bottom: 15px;
+            color: var(--color-text);
+            line-height: 1.8;
+        }
+
+        .interpretation-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Subscore Analysis */
+        .subscore-analysis {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: none;
+        }
+
+        .subscore-analysis.visible {
+            display: block;
+        }
+
+        .subscore-analysis h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .analysis-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--color-bg);
+            border-radius: 10px;
+        }
+
+        .analysis-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .analysis-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .analysis-section h4 span {
+            font-size: 1.2rem;
+        }
+
+        .analysis-section p {
+            color: var(--color-text);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .analysis-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Actions */
+        .actions-container {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .actions-container h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .actions-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .action-btn.primary {
+            background: var(--color-cultivateur);
+            color: white;
+            border: none;
+        }
+
+        .action-btn.primary:hover {
+            background: #15664f;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+        }
+
+        .action-btn.secondary:hover {
+            border-color: var(--color-cultivateur);
+            color: var(--color-cultivateur);
+        }
+
+        /* Share buttons */
+        .share-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .share-section p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .share-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .share-btn.linkedin { background: #0077b5; color: white; }
+        .share-btn.twitter { background: #1da1f2; color: white; }
+        .share-btn.email { background: #6b7280; color: white; }
+        .share-btn.copy { background: var(--color-cultivateur); color: white; }
+
+        /* Footer */
+        .diagnostic-footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        .diagnostic-footer a {
+            color: var(--color-cultivateur);
+            text-decoration: none;
+        }
+
+        .diagnostic-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .diagnostic-container {
+                padding: 15px;
+            }
+
+            .diagnostic-header {
+                padding: 30px 15px;
+            }
+
+            .section-header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .section-score {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .question {
+                padding: 15px 20px;
+            }
+
+            .score-card {
+                padding: 30px 20px;
+            }
+
+            .score-number {
+                font-size: 4rem;
+            }
+
+            .subscores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .actions-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .diagnostic-header,
+            .progress-container,
+            .submit-container,
+            .actions-container,
+            .share-section {
+                display: none;
+            }
+
+            .section,
+            .interpretation-card,
+            .score-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+
+            .interpretation-content {
+                max-height: none !important;
+            }
+
+            body {
+                background: white;
+            }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--color-text);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagnostic-container">
+        <!-- Header -->
+        <header class="diagnostic-header">
+            <h1>Auto-diagnostic du Mode Correctif</h1>
+            <p>Mesurez votre niveau d'immersion dans le management réactif en 5 minutes</p>
+        </header>
+
+        <!-- Introduction -->
+        <div class="intro-card">
+            <h2>Comment utiliser ce diagnostic ?</h2>
+            <p>Ce questionnaire vous aide à identifier votre rapport au mode correctif, ce réflexe managérial qui nous pousse à « éteindre les incendies » plutôt qu'à cultiver les conditions de réussite.</p>
+            <ul>
+                <li>Cochez chaque affirmation qui correspond à votre réalité des 4 dernières semaines</li>
+                <li>Soyez sincère : cochez si c'est vrai « souvent » ou « très souvent »</li>
+                <li>Chaque case cochée = 1 point (score maximum : 25)</li>
+                <li>Comptez environ 5 minutes pour compléter ce diagnostic</li>
+            </ul>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-info">
+                <span class="progress-text">Votre progression</span>
+                <span class="progress-count"><span id="checkedCount">0</span> / 25 questions</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Questionnaire -->
+        <form id="diagnosticForm">
+            <!-- Section A -->
+            <div class="section section-a">
+                <div class="section-header">
+                    <div class="section-icon">⚡</div>
+                    <div class="section-title-group">
+                        <h3>Partie A : Votre rapport à l'urgence</h3>
+                        <p>Comment réagissez-vous face aux sollicitations ?</p>
+                    </div>
+                    <div class="section-score" id="scoreA">0 / 5</div>
+                </div>
+                <div class="section-questions">
+                    <div class="question" data-section="a" data-index="1">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">1</div>
+                        <div class="question-text">Ma première action en arrivant le matin est de vérifier s'il y a des urgences à traiter.</div>
+                    </div>
+                    <div class="question" data-section="a" data-index="2">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">2</div>
+                        <div class="question-text">Je ressens de l'inconfort quand je n'ai pas regardé mes messages depuis plus d'une heure.</div>
+                    </div>
+                    <div class="question" data-section="a" data-index="3">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">3</div>
+                        <div class="question-text">Ma liste de priorités du jour est régulièrement bouleversée par des imprévus.</div>
+                    </div>
+                    <div class="question" data-section="a" data-index="4">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">4</div>
+                        <div class="question-text">Je me sens plus utile quand je résous une crise que quand je travaille sur un projet de fond.</div>
+                    </div>
+                    <div class="question" data-section="a" data-index="5">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">5</div>
+                        <div class="question-text">Les membres de mon équipe me contactent en premier quand ils rencontrent un problème.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section B -->
+            <div class="section section-b">
+                <div class="section-header">
+                    <div class="section-icon">🎯</div>
+                    <div class="section-title-group">
+                        <h3>Partie B : Votre rapport à la délégation</h3>
+                        <p>Comment confiez-vous les responsabilités ?</p>
+                    </div>
+                    <div class="section-score" id="scoreB">0 / 5</div>
+                </div>
+                <div class="section-questions">
+                    <div class="question" data-section="b" data-index="6">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">6</div>
+                        <div class="question-text">Quand je délègue une tâche, je vérifie son avancement avant la deadline prévue.</div>
+                    </div>
+                    <div class="question" data-section="b" data-index="7">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">7</div>
+                        <div class="question-text">Il m'arrive de reprendre une tâche déléguée parce que « ça ira plus vite si je le fais moi-même ».</div>
+                    </div>
+                    <div class="question" data-section="b" data-index="8">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">8</div>
+                        <div class="question-text">Je connais mieux certains dossiers de mon équipe que les personnes qui en sont responsables.</div>
+                    </div>
+                    <div class="question" data-section="b" data-index="9">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">9</div>
+                        <div class="question-text">Mes collaborateurs me demandent validation avant de prendre des décisions qu'ils pourraient prendre seuls.</div>
+                    </div>
+                    <div class="question" data-section="b" data-index="10">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">10</div>
+                        <div class="question-text">Je me sens mal à l'aise quand un projet important avance sans que j'en connaisse les détails.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section C -->
+            <div class="section section-c">
+                <div class="section-header">
+                    <div class="section-icon">⏱️</div>
+                    <div class="section-title-group">
+                        <h3>Partie C : Votre rapport au temps</h3>
+                        <p>Comment gérez-vous votre agenda ?</p>
+                    </div>
+                    <div class="section-score" id="scoreC">0 / 5</div>
+                </div>
+                <div class="section-questions">
+                    <div class="question" data-section="c" data-index="11">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">11</div>
+                        <div class="question-text">Je termine rarement ma journée à l'heure que j'avais prévue.</div>
+                    </div>
+                    <div class="question" data-section="c" data-index="12">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">12</div>
+                        <div class="question-text">Je n'ai pas réussi à bloquer du temps pour réfléchir ou planifier sans être interrompu cette semaine.</div>
+                    </div>
+                    <div class="question" data-section="c" data-index="13">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">13</div>
+                        <div class="question-text">Mes réunions dépassent souvent la durée initialement prévue.</div>
+                    </div>
+                    <div class="question" data-section="c" data-index="14">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">14</div>
+                        <div class="question-text">J'ai reporté au moins une tâche importante mais non urgente au cours des deux dernières semaines.</div>
+                    </div>
+                    <div class="question" data-section="c" data-index="15">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">15</div>
+                        <div class="question-text">Je pense à mon travail le soir ou le week-end, même quand j'ai décidé de décrocher.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section D -->
+            <div class="section section-d">
+                <div class="section-header">
+                    <div class="section-icon">🔄</div>
+                    <div class="section-title-group">
+                        <h3>Partie D : Votre rapport aux problèmes récurrents</h3>
+                        <p>Comment traitez-vous les dysfonctionnements ?</p>
+                    </div>
+                    <div class="section-score" id="scoreD">0 / 5</div>
+                </div>
+                <div class="section-questions">
+                    <div class="question" data-section="d" data-index="16">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">16</div>
+                        <div class="question-text">Un problème que j'avais déjà traité est réapparu ce mois-ci.</div>
+                    </div>
+                    <div class="question" data-section="d" data-index="17">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">17</div>
+                        <div class="question-text">Quand je résous un conflit, j'ai parfois l'impression que c'est « du déjà-vu ».</div>
+                    </div>
+                    <div class="question" data-section="d" data-index="18">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">18</div>
+                        <div class="question-text">Je consacre plus de temps à traiter les conséquences des problèmes qu'à en analyser les causes.</div>
+                    </div>
+                    <div class="question" data-section="d" data-index="19">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">19</div>
+                        <div class="question-text">Il m'arrive de penser « on a déjà essayé, ça ne marchera pas » face à une nouvelle proposition.</div>
+                    </div>
+                    <div class="question" data-section="d" data-index="20">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">20</div>
+                        <div class="question-text">Je pourrais lister trois dysfonctionnements de mon organisation que je n'ai pas le temps de corriger.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section E -->
+            <div class="section section-e">
+                <div class="section-header">
+                    <div class="section-icon">🧘</div>
+                    <div class="section-title-group">
+                        <h3>Partie E : Votre rapport à vous-même</h3>
+                        <p>Comment vous sentez-vous dans votre rôle ?</p>
+                    </div>
+                    <div class="section-score" id="scoreE">0 / 5</div>
+                </div>
+                <div class="section-questions">
+                    <div class="question" data-section="e" data-index="21">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">21</div>
+                        <div class="question-text">Je me sens fatigué même après une période de repos.</div>
+                    </div>
+                    <div class="question" data-section="e" data-index="22">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">22</div>
+                        <div class="question-text">J'ai parfois l'impression de courir sans vraiment avancer.</div>
+                    </div>
+                    <div class="question" data-section="e" data-index="23">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">23</div>
+                        <div class="question-text">Je me demande si ma façon de manager est vraiment la bonne, malgré les résultats obtenus.</div>
+                    </div>
+                    <div class="question" data-section="e" data-index="24">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">24</div>
+                        <div class="question-text">Je me sens seul face aux difficultés de mon rôle de manager.</div>
+                    </div>
+                    <div class="question" data-section="e" data-index="25">
+                        <div class="checkbox-wrapper">
+                            <div class="checkbox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="question-number">25</div>
+                        <div class="question-text">J'aimerais manager « autrement » mais je ne sais pas exactement comment.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-container">
+                <button type="button" class="submit-btn" id="submitBtn" onclick="calculateResults()">
+                    Découvrir mes résultats
+                </button>
+            </div>
+        </form>
+
+        <!-- Results -->
+        <div class="results-container" id="resultsContainer">
+            <!-- Score Card -->
+            <div class="score-card" id="scoreCard">
+                <div class="score-badge" id="scoreBadge">Votre profil</div>
+                <div class="score-number" id="totalScore">0</div>
+                <div class="score-label">points sur 25</div>
+                <div class="score-title" id="profileTitle">Chargement...</div>
+                
+                <div class="subscores-grid">
+                    <div class="subscore-item">
+                        <div class="subscore-icon">⚡</div>
+                        <div class="subscore-value" id="subA">0</div>
+                        <div class="subscore-label">Urgence</div>
+                    </div>
+                    <div class="subscore-item">
+                        <div class="subscore-icon">🎯</div>
+                        <div class="subscore-value" id="subB">0</div>
+                        <div class="subscore-label">Délégation</div>
+                    </div>
+                    <div class="subscore-item">
+                        <div class="subscore-icon">⏱️</div>
+                        <div class="subscore-value" id="subC">0</div>
+                        <div class="subscore-label">Temps</div>
+                    </div>
+                    <div class="subscore-item">
+                        <div class="subscore-icon">🔄</div>
+                        <div class="subscore-value" id="subD">0</div>
+                        <div class="subscore-label">Récurrence</div>
+                    </div>
+                    <div class="subscore-item">
+                        <div class="subscore-icon">🧘</div>
+                        <div class="subscore-value" id="subE">0</div>
+                        <div class="subscore-label">Soi-même</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interpretation -->
+            <div id="interpretationContainer"></div>
+
+            <!-- Subscore Analysis -->
+            <div class="subscore-analysis" id="subscoreAnalysis">
+                <h3>🔍 Analyse de vos sous-scores élevés</h3>
+                <div id="subscoreDetails"></div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions-container">
+                <h3>Et maintenant ?</h3>
+                <div class="actions-buttons">
+                    <button class="action-btn primary" onclick="window.print()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Imprimer mes résultats
+                    </button>
+                    <button class="action-btn secondary" onclick="resetDiagnostic()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Recommencer
+                    </button>
+                </div>
+
+                <!-- Share Section -->
+                <div class="share-section">
+                    <p>Partagez ce diagnostic avec vos pairs managers</p>
+                    <div class="share-buttons">
+                        <button class="share-btn linkedin" onclick="shareLinkedIn()" title="Partager sur LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </button>
+                        <button class="share-btn twitter" onclick="shareTwitter()" title="Partager sur X/Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </button>
+                        <button class="share-btn email" onclick="shareEmail()" title="Partager par email">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </button>
+                        <button class="share-btn copy" onclick="copyLink()" title="Copier le lien">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="diagnostic-footer">
+            <p>Extrait du livre <strong>« Management Régénératif »</strong><br>
+            Ce diagnostic est un point de départ, pas une fin en soi.</p>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Data for interpretations
+        const profiles = {
+            cultivateur: {
+                name: "Le cultivateur éclairé",
+                badge: "Score 0-4",
+                range: [0, 4],
+                sections: [
+                    {
+                        title: "Ce que vous vivez",
+                        icon: "💭",
+                        color: "#d1fae5",
+                        content: "Vous avez réussi à sortir du mode réactif pour adopter une posture préventive et systémique. Votre quotidien n'est pas exempt de problèmes, mais vous les abordez avec recul et méthode. Vous distinguez naturellement l'urgent de l'important et vous savez protéger votre temps de réflexion. Les crises existent, mais elles ne dictent pas votre agenda. Vous ressentez une forme de maîtrise sereine sur votre pratique managériale, même si vous continuez à chercher des améliorations."
+                    },
+                    {
+                        title: "Ce que votre équipe voit",
+                        icon: "👥",
+                        color: "#d1fae5",
+                        content: "Vos collaborateurs perçoivent un manager disponible mais pas envahissant. Ils savent qu'ils peuvent compter sur vous en cas de besoin réel, mais ils ne vous sollicitent pas pour des détails qu'ils peuvent gérer seuls. L'équipe fonctionne avec une autonomie réelle. Les décisions se prennent à leur juste niveau. Vos collaborateurs ont probablement développé leurs propres compétences de résolution de problèmes car vous leur en avez laissé l'espace."
+                    },
+                    {
+                        title: "Coûts cachés probables",
+                        icon: "⚠️",
+                        color: "#fef3c7",
+                        content: "Votre principal risque n'est pas l'épuisement mais l'isolement. Un manager qui fonctionne différemment de la culture dominante peut être perçu comme « pas assez impliqué » ou « détaché ». Vous pourriez également sous-estimer certaines urgences réelles en les considérant trop vite comme des fausses alertes. Enfin, votre équipe pourrait devenir dépendante de votre style et peiner à fonctionner avec un manager plus directif."
+                    },
+                    {
+                        title: "Déclencheurs typiques de dérive",
+                        icon: "🎯",
+                        color: "#dbeafe",
+                        content: "Attention aux périodes de crise organisationnelle (restructuration, fusion, pression des résultats) qui pourraient vous faire basculer temporairement en mode correctif. Un changement d'équipe significatif (arrivée de profils juniors ou de personnalités difficiles) peut aussi déstabiliser votre équilibre. Surveillez également votre propre fatigue : même les cultivateurs éclairés peuvent retomber dans l'urgence quand leur énergie baisse."
+                    },
+                    {
+                        title: "Priorité des 10 prochains jours",
+                        icon: "📋",
+                        color: "#fef3c7",
+                        content: "Documentez ce qui fonctionne. Votre pratique managériale est une ressource précieuse pour votre organisation. Prenez le temps de formaliser vos rituels, vos principes de décision, votre façon de déléguer. Partagez-les avec un pair ou un mentor. Proposez à votre hiérarchie de témoigner de votre approche."
+                    },
+                    {
+                        title: "Indicateur simple à suivre",
+                        icon: "📊",
+                        color: "#dbeafe",
+                        content: "Comptez le nombre de fois où vous êtes sollicité pour un problème que votre équipe aurait pu résoudre seule. Si ce nombre reste stable ou diminue, vous êtes sur la bonne trajectoire. S'il augmente soudainement, c'est un signal d'alerte précoce."
+                    }
+                ]
+            },
+            funambule: {
+                name: "Le funambule conscient",
+                badge: "Score 5-10",
+                range: [5, 10],
+                sections: [
+                    {
+                        title: "Ce que vous vivez",
+                        icon: "💭",
+                        color: "#dbeafe",
+                        content: "Vous oscillez entre deux modes. Certains jours, vous parvenez à prendre du recul, à travailler sur les causes profondes, à déléguer réellement. D'autres jours, vous êtes happé par le tourbillon des urgences et vous retombez dans le mode pompier. Cette alternance est épuisante car elle demande une vigilance constante. Vous savez que vous pourriez faire autrement, vous y arrivez parfois, mais vous ne parvenez pas à stabiliser cette pratique. Vous ressentez probablement une frustration : celle de voir la bonne voie sans réussir à y rester."
+                    },
+                    {
+                        title: "Ce que votre équipe voit",
+                        icon: "👥",
+                        color: "#dbeafe",
+                        content: "Vos collaborateurs perçoivent une certaine imprévisibilité. Certains jours, vous êtes le manager idéal : à l'écoute, confiant, stratégique. D'autres jours, vous êtes stressé, contrôlant, réactif. Cette oscillation crée de l'incertitude dans l'équipe. Vos collaborateurs peuvent avoir du mal à calibrer leur niveau d'autonomie : doivent-ils vous tenir informé de tout ou prendre des initiatives ? La réponse dépend du jour, ce qui génère de l'inconfort."
+                    },
+                    {
+                        title: "Coûts cachés probables",
+                        icon: "⚠️",
+                        color: "#fef3c7",
+                        content: "L'oscillation permanente consomme énormément d'énergie cognitive. Vous dépensez des ressources mentales à « résister » au mode correctif, puis à « réparer » quand vous y êtes retombé. Cette dépense invisible s'ajoute à votre charge de travail normale. Vous risquez l'épuisement progressif, non pas par excès de travail, mais par excès de tension interne. Votre équipe, elle, peut développer une forme de méfiance : « Est-ce qu'aujourd'hui c'est le bon jour pour lui parler de ce projet ? »"
+                    },
+                    {
+                        title: "Déclencheurs typiques de dérive",
+                        icon: "🎯",
+                        color: "#dbeafe",
+                        content: "Identifiez vos déclencheurs personnels. Pour certains, c'est le lundi matin et l'accumulation de messages du week-end. Pour d'autres, c'est la fin de mois et la pression des objectifs. Pour d'autres encore, c'est la présence de certaines personnes (un N+1 anxieux, un collaborateur difficile). Une fois ces déclencheurs identifiés, vous pourrez anticiper et vous préparer mentalement à ne pas basculer."
+                    },
+                    {
+                        title: "Priorité des 10 prochains jours",
+                        icon: "📋",
+                        color: "#fef3c7",
+                        content: "Choisissez une seule journée de la semaine prochaine et décidez qu'elle sera une « journée cultivateur ». Ce jour-là, quoi qu'il arrive, vous ne traiterez aucune urgence qui peut attendre 24 heures. Vous travaillerez uniquement sur des sujets de fond. Prévenez votre équipe à l'avance. Bloquez votre agenda. Coupez vos notifications. Observez ce qui se passe : le monde s'est-il effondré ? Probablement pas. Répétez l'expérience la semaine suivante."
+                    },
+                    {
+                        title: "Indicateur simple à suivre",
+                        icon: "📊",
+                        color: "#dbeafe",
+                        content: "Tenez un journal minimaliste : chaque soir, notez si votre journée était plutôt « pompier » ou plutôt « cultivateur ». Après deux semaines, comptez. L'objectif n'est pas d'éliminer les journées pompier (il y en aura toujours), mais d'augmenter progressivement la proportion de journées cultivateur. Visez 60% de journées cultivateur d'ici un mois."
+                    }
+                ]
+            },
+            pompier: {
+                name: "Le pompier assumé",
+                badge: "Score 11-15",
+                range: [11, 15],
+                sections: [
+                    {
+                        title: "Ce que vous vivez",
+                        icon: "💭",
+                        color: "#fffbeb",
+                        content: "Vous êtes installé dans le mode correctif, et vous le savez probablement. Votre quotidien est rythmé par les urgences, vos journées sont imprévisibles et votre valeur ajoutée perçue réside dans votre capacité à débloquer les situations. Cette position n'est pas forcément désagréable : elle procure de la reconnaissance, un sentiment d'utilité immédiate et une forme d'adrénaline qui peut être addictive. Mais vous ressentez aussi une fatigue de fond, une impression de répétition et peut-être une question lancinante : « Est-ce vraiment pour ça que je suis devenu manager ? »"
+                    },
+                    {
+                        title: "Ce que votre équipe voit",
+                        icon: "👥",
+                        color: "#fffbeb",
+                        content: "Vos collaborateurs vous perçoivent comme indispensable. Ils ont appris que vous étiez la solution à leurs problèmes. Cette perception a deux faces : d'un côté, elle vous confère une autorité naturelle ; de l'autre, elle infantilise l'équipe. Vos collaborateurs ont probablement réduit leur prise d'initiative car ils savent que « de toute façon, le chef va s'en occuper ». Certains peuvent même ressentir une forme de culpabilité de vous voir si surchargé, sans savoir comment vous aider."
+                    },
+                    {
+                        title: "Coûts cachés probables",
+                        icon: "⚠️",
+                        color: "#fef3c7",
+                        content: "Le coût le plus important est invisible : c'est tout ce qui ne se fait pas pendant que vous éteignez des incendies. Les projets de fond reportés. Les conversations de développement avec vos collaborateurs annulées. La réflexion stratégique sacrifiée. Ce coût d'opportunité est énorme mais rarement mesuré. À cela s'ajoutent des coûts personnels : fatigue chronique, irritabilité, difficultés de déconnexion, tensions familiales potentielles."
+                    },
+                    {
+                        title: "Déclencheurs typiques de dérive",
+                        icon: "🎯",
+                        color: "#fffbeb",
+                        content: "Votre dérive n'est pas ponctuelle, elle est structurelle. Vous n'avez pas « basculé » dans le mode correctif, vous y avez construit votre légitimité. Les déclencheurs à surveiller sont ceux qui pourraient aggraver la situation : une augmentation de périmètre, une réduction d'effectif, un changement de direction qui accentue la pression sur les résultats. Ces événements risquent de vous faire passer de « pompier assumé » à « urgentiste en surchauffe »."
+                    },
+                    {
+                        title: "Priorité des 10 prochains jours",
+                        icon: "📋",
+                        color: "#fef3c7",
+                        content: "Faites l'inventaire de vos interventions d'urgence de la semaine écoulée. Listez-les toutes, même les petites. Pour chacune, posez-vous trois questions : (1) Quelqu'un d'autre aurait-il pu la traiter ? (2) Ce problème était-il déjà survenu avant ? (3) Quelle cause profonde génère ce symptôme récurrent ? Vous allez probablement découvrir que 80% de vos urgences sont soit délégables, soit évitables. Choisissez une seule urgence récurrente et travaillez sur sa cause profonde cette semaine."
+                    },
+                    {
+                        title: "Indicateur simple à suivre",
+                        icon: "📊",
+                        color: "#fffbeb",
+                        content: "Chronométrez le temps que vous passez en « mode réactif » (répondre aux sollicitations, résoudre des problèmes urgents, débloquer des situations) versus le temps en « mode proactif » (réflexion, planification, développement des collaborateurs, projets de fond). Objectif : inverser progressivement la proportion pour atteindre 40% réactif / 60% proactif d'ici trois mois."
+                    }
+                ]
+            },
+            urgentiste: {
+                name: "L'urgentiste en surchauffe",
+                badge: "Score 16-20",
+                range: [16, 20],
+                sections: [
+                    {
+                        title: "Ce que vous vivez",
+                        icon: "💭",
+                        color: "#fef2f2",
+                        content: "Vous êtes en situation de surcharge chronique. Le mode correctif n'est plus un choix, c'est devenu votre seul mode de fonctionnement. Vous avez l'impression de ne plus avoir de marge de manœuvre, de subir votre quotidien plutôt que de le piloter. Les urgences s'enchaînent sans répit. Vous dormez peut-être mal, vous avez du mal à déconnecter et vous ressentez une fatigue qui ne passe plus avec le repos. Une petite voix vous dit que « ça ne peut pas continuer comme ça », mais vous ne voyez pas comment faire autrement."
+                    },
+                    {
+                        title: "Ce que votre équipe voit",
+                        icon: "👥",
+                        color: "#fef2f2",
+                        content: "Vos collaborateurs voient un manager stressé, peu disponible, parfois irritable. Ils ont appris à ne vous solliciter que pour les urgences majeures, ce qui crée un filtre pervers : vous ne voyez que les problèmes graves, jamais les signaux faibles. L'équipe fonctionne probablement en mode survie elle aussi, par mimétisme. Certains collaborateurs peuvent se désengager progressivement, soit par auto-protection, soit par sentiment d'inutilité face à un manager qui « fait tout »."
+                    },
+                    {
+                        title: "Coûts cachés probables",
+                        icon: "⚠️",
+                        color: "#fecaca",
+                        content: "Les coûts sont désormais visibles : turnover dans l'équipe, erreurs dues à la précipitation, tensions relationnelles, projets en retard. Mais les coûts les plus lourds restent cachés : votre santé physique et mentale, votre vie personnelle et familiale, votre capacité de discernement qui s'érode avec la fatigue. À ce niveau de score, le risque de burnout n'est plus théorique. Les signaux physiologiques (troubles du sommeil, maux de tête, tensions musculaires, problèmes digestifs) sont à prendre très au sérieux."
+                    },
+                    {
+                        title: "Déclencheurs typiques de dérive",
+                        icon: "🎯",
+                        color: "#fef2f2",
+                        content: "À ce stade, la question n'est plus de repérer les déclencheurs de dérive mais les déclencheurs de rupture. Un événement personnel (maladie, séparation, deuil) pourrait faire basculer la situation. Un conflit avec votre hiérarchie ou un collaborateur clé pourrait être l'étincelle de trop. Une erreur professionnelle grave, commise sous l'effet de la fatigue, pourrait avoir des conséquences disproportionnées."
+                    },
+                    {
+                        title: "Priorité des 10 prochains jours",
+                        icon: "📋",
+                        color: "#fecaca",
+                        content: "Avant toute chose : parlez à quelqu'un. Un médecin du travail, votre médecin traitant, un psychologue, un coach, un mentor de confiance ou simplement un ami qui sait écouter. Vous avez besoin d'un regard extérieur sur votre situation, car vous n'êtes plus en mesure de l'évaluer objectivement. Ensuite, identifiez une seule chose que vous pouvez arrêter de faire immédiatement. Pas déléguer, pas reporter : arrêter. Une réunion, un reporting, une tâche récurrente. Quelque chose qui libère ne serait-ce qu'une heure par semaine."
+                    },
+                    {
+                        title: "Indicateur simple à suivre",
+                        icon: "📊",
+                        color: "#fef2f2",
+                        content: "Évaluez votre niveau d'énergie chaque matin sur une échelle de 1 à 10 avant de commencer votre journée. Si votre moyenne sur deux semaines est inférieure à 5, c'est un signal d'alerte sérieux. Consultez un professionnel de santé. Ce n'est pas un aveu de faiblesse, c'est un acte de responsabilité envers vous-même et envers votre équipe."
+                    }
+                ]
+            },
+            alerte: {
+                name: "Alerte rouge",
+                badge: "Score 21-25",
+                range: [21, 25],
+                sections: [
+                    {
+                        title: "Ce que vous vivez",
+                        icon: "💭",
+                        color: "#fecaca",
+                        content: "Vous êtes en situation critique. Ce score indique un niveau de pression et d'épuisement qui dépasse le cadre d'un simple « problème de management ». Vous avez probablement le sentiment d'être pris au piège, sans issue visible. Les symptômes physiques et psychologiques sont vraisemblablement présents : fatigue extrême, troubles du sommeil, anxiété, sentiment de vide ou de perte de sens, irritabilité inhabituelle, difficultés de concentration. Vous fonctionnez peut-être en mode « pilote automatique », déconnecté de vos émotions pour tenir le coup."
+                    },
+                    {
+                        title: "Ce que votre équipe voit",
+                        icon: "👥",
+                        color: "#fecaca",
+                        content: "Votre équipe voit un manager en souffrance, même si vous pensez le cacher. Les collaborateurs les plus sensibles perçoivent votre état et s'inquiètent. Certains peuvent culpabiliser de vous solliciter. D'autres peuvent profiter de la situation pour prendre des libertés. L'équipe dans son ensemble est probablement déstabilisée par l'absence d'un manager pleinement présent et disponible. La qualité du travail collectif s'en ressent nécessairement."
+                    },
+                    {
+                        title: "Coûts cachés probables",
+                        icon: "⚠️",
+                        color: "#fecaca",
+                        content: "À ce niveau, les coûts ne sont plus cachés, ils sont imminents. Le risque de burnout est très élevé. Les conséquences sur votre santé peuvent être durables si la situation se prolonge. Votre vie personnelle est probablement affectée : relations tendues avec vos proches, abandon de vos activités de ressourcement, isolement social. Sur le plan professionnel, le risque d'erreur grave augmente avec la fatigue et le stress chronique."
+                    },
+                    {
+                        title: "Déclencheurs typiques de dérive",
+                        icon: "🎯",
+                        color: "#fecaca",
+                        content: "Vous êtes déjà en territoire de rupture. La question n'est plus ce qui pourrait vous y amener, mais ce qui pourrait vous en sortir. À ce stade, les déclencheurs positifs sont aussi importants que les négatifs : une conversation avec quelqu'un qui vous comprend, une prise de conscience soudaine, un événement qui vous oblige à vous arrêter (même si c'est votre corps qui décide pour vous)."
+                    },
+                    {
+                        title: "Priorité des 10 prochains jours",
+                        icon: "📋",
+                        color: "#fecaca",
+                        content: "Ce diagnostic n'est pas un outil suffisant pour votre situation. Vous avez besoin d'un accompagnement professionnel, pas d'un livre. Contactez votre médecin traitant ou votre médecin du travail dans les 48 heures. Si votre entreprise dispose d'une ligne d'écoute psychologique, utilisez-la. Si vous avez des pensées sombres, appelez le 3114 (numéro national de prévention du suicide, disponible 24h/24). Ceci n'est pas une exagération alarmiste. Un score aussi élevé est un signal que votre organisme et votre psychisme vous envoient."
+                    },
+                    {
+                        title: "Indicateur simple à suivre",
+                        icon: "📊",
+                        color: "#fecaca",
+                        content: "Votre seul indicateur pour l'instant : avez-vous parlé à un professionnel de santé cette semaine ? Oui ou non. Si non, c'est votre unique priorité. Tout le reste peut attendre."
+                    }
+                ]
+            }
+        };
+
+        const subscoreAnalyses = {
+            a: {
+                title: "Score élevé en Partie A (Urgence) : Le syndrome de l'alerte permanente",
+                icon: "⚡",
+                content: `
+                    <p><strong>Ce que cela révèle :</strong> Votre système nerveux fonctionne en mode « vigilance » quasi-continu. Vous avez intégré que le danger peut survenir à tout moment et que vous devez être prêt à réagir. Cette hypervigilance était peut-être adaptée à un contexte passé, mais elle est devenue un mode par défaut qui s'auto-entretient.</p>
+                    <p><strong>L'impact sur votre cerveau :</strong> L'état d'alerte permanente active le système nerveux sympathique au détriment du système parasympathique. Ce déséquilibre chronique a des conséquences mesurables : augmentation du cortisol, dégradation du sommeil, réduction des capacités de réflexion complexe.</p>
+                    <p><strong>Ce que vous pouvez faire :</strong> Commencez par des micro-pratiques de régulation nerveuse : trois respirations profondes avant d'ouvrir vos messages le matin. Un moment de silence de deux minutes entre deux réunions. Une vraie pause déjeuner sans écran.</p>
+                    <p><strong>Votre défi spécifique :</strong> Redéfinir ce qui constitue une vraie urgence. Combien de vos « urgences » quotidiennes sont réellement des situations où un délai de quelques heures aurait des conséquences graves ?</p>
+                `
+            },
+            b: {
+                title: "Score élevé en Partie B (Délégation) : Le syndrome du contrôle protecteur",
+                icon: "🎯",
+                content: `
+                    <p><strong>Ce que cela révèle :</strong> Vous avez du mal à lâcher prise sur les tâches et les décisions. Ce n'est pas nécessairement un manque de confiance envers votre équipe, c'est souvent une forme de protection : protection de la qualité du travail, protection de votre équipe contre les erreurs, protection de vous-même contre l'anxiété de ne pas savoir.</p>
+                    <p><strong>L'impact sur votre équipe :</strong> Une équipe dont le manager contrôle tout développe une forme d'« impuissance apprise ». Les collaborateurs cessent progressivement de prendre des initiatives car ils savent qu'elles seront de toute façon revues, corrigées ou reprises.</p>
+                    <p><strong>Ce que vous pouvez faire :</strong> Choisissez une tâche récurrente de faible enjeu et déléguez-la complètement. Pas « déléguez avec suivi » : déléguez et n'y revenez plus. Acceptez que le résultat sera peut-être différent de ce que vous auriez fait.</p>
+                    <p><strong>Votre défi spécifique :</strong> Distinguer le « contrôle utile » (celui qui apporte vraiment de la valeur) du « contrôle rassurant » (celui qui sert principalement à calmer votre anxiété).</p>
+                `
+            },
+            c: {
+                title: "Score élevé en Partie C (Temps) : Le syndrome de l'agenda subi",
+                icon: "⏱️",
+                content: `
+                    <p><strong>Ce que cela révèle :</strong> Vous avez perdu la maîtrise de votre temps. Votre agenda est devenu un territoire occupé par les demandes des autres : réunions qu'on vous impose, sollicitations qu'on vous adresse, urgences qu'on vous délègue. Vous subissez vos journées plus que vous ne les pilotez.</p>
+                    <p><strong>L'impact sur votre efficacité :</strong> Paradoxalement, plus vous êtes « occupé », moins vous êtes efficace. Le fractionnement permanent de votre attention dégrade la qualité de tout ce que vous faites. Vous travaillez plus pour produire moins.</p>
+                    <p><strong>Ce que vous pouvez faire :</strong> Bloquez deux heures par semaine dans votre agenda et traitez ce créneau comme un rendez-vous client majeur : non négociable, non déplaçable, non annulable. Travaillez sur un sujet de fond, coupez toutes les notifications.</p>
+                    <p><strong>Votre défi spécifique :</strong> Passer d'une gestion passive du temps (« je fais ce qu'on me demande ») à une gestion active (« je choisis ce que je fais »). Cela implique d'accepter de décevoir certaines attentes.</p>
+                `
+            },
+            d: {
+                title: "Score élevé en Partie D (Récurrence) : Le syndrome de Sisyphe",
+                icon: "🔄",
+                content: `
+                    <p><strong>Ce que cela révèle :</strong> Vous êtes pris dans des boucles répétitives. Les mêmes problèmes reviennent, les mêmes conflits se rejouent, les mêmes dysfonctionnements perdurent malgré vos interventions. Cette répétition est le signe que vous traitez les symptômes sans atteindre les causes.</p>
+                    <p><strong>L'impact sur votre sens :</strong> La répétition érode le sens. Le sentiment d'utilité naît de la perception d'un impact durable, d'une progression, d'une construction. Quand on résout le même problème pour la cinquième fois, on ne construit rien.</p>
+                    <p><strong>Ce que vous pouvez faire :</strong> Choisissez un problème récurrent, un seul, et décidez d'y consacrer une vraie analyse. Pas une résolution rapide, une analyse. Pourquoi ce problème revient-il ? Quelles sont les causes de second niveau ?</p>
+                    <p><strong>Votre défi spécifique :</strong> Résister à l'urgence de résoudre pour prendre le temps de comprendre. Chaque heure investie dans la compréhension d'une cause profonde peut économiser des dizaines d'heures de résolution répétitive.</p>
+                `
+            },
+            e: {
+                title: "Score élevé en Partie E (Soi-même) : Le syndrome de l'usure invisible",
+                icon: "🧘",
+                content: `
+                    <p><strong>Ce que cela révèle :</strong> Le mode correctif a commencé à vous affecter personnellement. La fatigue n'est plus seulement physique, elle est existentielle. Vous vous questionnez sur le sens de ce que vous faites, sur votre efficacité réelle, sur votre avenir dans ce rôle.</p>
+                    <p><strong>L'impact sur votre leadership :</strong> Un manager qui doute de lui-même projette cette incertitude sur son équipe, souvent sans s'en rendre compte. Vos collaborateurs perçoivent votre fatigue, votre questionnement, votre distance.</p>
+                    <p><strong>Ce que vous pouvez faire :</strong> Reconnectez avec ce qui vous a donné envie de devenir manager. Était-ce le développement des personnes ? L'atteinte de résultats collectifs ? Combien de temps avez-vous consacré à cette dimension cette semaine ?</p>
+                    <p><strong>Votre défi spécifique :</strong> Prendre soin de vous (repos, ressourcement, éventuellement accompagnement) et retrouver du sens dans votre pratique. Les deux sont liés : on ne peut pas retrouver du sens quand on est épuisé.</p>
+                `
+            }
+        };
+
+        // State
+        let scores = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+        let currentProfile = '';
+
+        // Event Listeners
+        document.querySelectorAll('.question').forEach(question => {
+            question.addEventListener('click', function() {
+                this.classList.toggle('checked');
+                updateScores();
+            });
+        });
+
+        function updateScores() {
+            scores = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+            let total = 0;
+
+            document.querySelectorAll('.question.checked').forEach(q => {
+                const section = q.dataset.section;
+                scores[section]++;
+                total++;
+            });
+
+            // Update section scores
+            document.getElementById('scoreA').textContent = `${scores.a} / 5`;
+            document.getElementById('scoreB').textContent = `${scores.b} / 5`;
+            document.getElementById('scoreC').textContent = `${scores.c} / 5`;
+            document.getElementById('scoreD').textContent = `${scores.d} / 5`;
+            document.getElementById('scoreE').textContent = `${scores.e} / 5`;
+
+            // Update progress
+            document.getElementById('checkedCount').textContent = total;
+            document.getElementById('progressFill').style.width = `${(total / 25) * 100}%`;
+
+            // Notify parent window of height change (for iframe)
+            notifyParentHeight();
+        }
+
+        function calculateResults() {
+            const total = scores.a + scores.b + scores.c + scores.d + scores.e;
+            
+            // Determine profile
+            let profile;
+            if (total <= 4) profile = 'cultivateur';
+            else if (total <= 10) profile = 'funambule';
+            else if (total <= 15) profile = 'pompier';
+            else if (total <= 20) profile = 'urgentiste';
+            else profile = 'alerte';
+
+            currentProfile = profile;
+
+            // Update score card
+            const scoreCard = document.getElementById('scoreCard');
+            scoreCard.className = `score-card ${profile}`;
+            document.getElementById('totalScore').textContent = total;
+            document.getElementById('scoreBadge').textContent = profiles[profile].badge;
+            document.getElementById('profileTitle').textContent = profiles[profile].name;
+
+            // Update subscores
+            const sections = ['a', 'b', 'c', 'd', 'e'];
+            const subIds = ['subA', 'subB', 'subC', 'subD', 'subE'];
+            
+            sections.forEach((s, i) => {
+                const el = document.getElementById(subIds[i]);
+                el.textContent = `${scores[s]}/5`;
+                el.className = 'subscore-value';
+                if (scores[s] >= 4) el.classList.add('high');
+                else if (scores[s] >= 3) el.classList.add('medium');
+                else el.classList.add('low');
+            });
+
+            // Generate interpretation cards
+            const container = document.getElementById('interpretationContainer');
+            container.innerHTML = '';
+            
+            profiles[profile].sections.forEach((section, index) => {
+                const card = document.createElement('div');
+                card.className = `interpretation-card ${index === 0 ? 'open' : ''}`;
+                card.innerHTML = `
+                    <div class="interpretation-header" onclick="toggleCard(this)">
+                        <div class="interpretation-icon" style="background: ${section.color}">${section.icon}</div>
+                        <h4>${section.title}</h4>
+                        <div class="interpretation-toggle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="interpretation-content">
+                        <div class="interpretation-body">
+                            <p>${section.content}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Generate subscore analysis for high scores
+            const highScores = sections.filter(s => scores[s] >= 4);
+            const analysisContainer = document.getElementById('subscoreAnalysis');
+            const detailsContainer = document.getElementById('subscoreDetails');
+            
+            if (highScores.length > 0) {
+                analysisContainer.classList.add('visible');
+                detailsContainer.innerHTML = '';
+                
+                highScores.forEach(s => {
+                    const analysis = subscoreAnalyses[s];
+                    const div = document.createElement('div');
+                    div.className = 'analysis-section';
+                    div.innerHTML = `
+                        <h4><span>${analysis.icon}</span> ${analysis.title}</h4>
+                        ${analysis.content}
+                    `;
+                    detailsContainer.appendChild(div);
+                });
+            } else {
+                analysisContainer.classList.remove('visible');
+            }
+
+            // Show results
+            document.getElementById('diagnosticForm').style.display = 'none';
+            document.getElementById('resultsContainer').classList.add('visible');
+            
+            // Scroll to results
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+
+            // Notify parent window of height change (for iframe)
+            setTimeout(notifyParentHeight, 100);
+        }
+
+        function toggleCard(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+            setTimeout(notifyParentHeight, 400);
+        }
+
+        function resetDiagnostic() {
+            // Reset all questions
+            document.querySelectorAll('.question').forEach(q => {
+                q.classList.remove('checked');
+            });
+            
+            // Reset scores
+            scores = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+            currentProfile = '';
+            updateScores();
+            
+            // Show form, hide results
+            document.getElementById('diagnosticForm').style.display = 'block';
+            document.getElementById('resultsContainer').classList.remove('visible');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Notify parent
+            setTimeout(notifyParentHeight, 100);
+        }
+
+        // Share functions
+        function getShareText() {
+            const total = scores.a + scores.b + scores.c + scores.d + scores.e;
+            return `Je viens de faire l'auto-diagnostic du mode correctif et j'ai obtenu ${total}/25 : "${profiles[currentProfile].name}". Et vous, quel est votre profil managérial ?`;
+        }
+
+        function getPageUrl() {
+            return window.location.href;
+        }
+
+        function shareLinkedIn() {
+            const text = encodeURIComponent(getShareText());
+            const url = encodeURIComponent(getPageUrl());
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareTwitter() {
+            const text = encodeURIComponent(getShareText());
+            const url = encodeURIComponent(getPageUrl());
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareEmail() {
+            const subject = encodeURIComponent("Mon diagnostic du mode correctif managérial");
+            const body = encodeURIComponent(`${getShareText()}\n\nFaites le test vous aussi : ${getPageUrl()}`);
+            window.location.href = `mailto:?subject=${subject}&body=${body}`;
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(getPageUrl()).then(() => {
+                showToast('Lien copié dans le presse-papier !');
+            }).catch(() => {
+                showToast('Erreur lors de la copie');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Iframe height communication
+        function notifyParentHeight() {
+            const height = document.body.scrollHeight;
+            window.parent.postMessage({ type: 'resize', height: height }, '*');
+        }
+
+        // Initial height notification
+        window.addEventListener('load', () => {
+            setTimeout(notifyParentHeight, 500);
+        });
+
+        // Resize observer for dynamic content
+        if (typeof ResizeObserver !== 'undefined') {
+            const resizeObserver = new ResizeObserver(() => {
+                notifyParentHeight();
+            });
+            resizeObserver.observe(document.body);
+        }
+    </script>
+</body>
+</html>
